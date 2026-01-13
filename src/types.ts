@@ -6,8 +6,8 @@
 
 interface BaseEntity {
   id: number;
-  createAt: Date;
-  updateAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 /**
@@ -33,3 +33,34 @@ interface Task extends BaseEntity {
 //Экспортируем для использования других файлах
 export type { BaseEntity, User, Task };
 
+/**
+ * Интерфейс для комментария к задаче
+ * Пользователи могут комментировать задачи
+ */
+interface Comment extends BaseEntity {
+  taskId: number;
+  userId: number;
+  text: string;
+}
+
+/**
+ * Интерфейс для проекта
+ * Проект может содержать множество задач
+ */
+interface Project extends BaseEntity {
+  name: string;
+  description: string;
+  ownerId: number;
+  memberIds: number[];
+}
+
+/**
+ * Расширенная задача с привязкой к проекту
+ */
+interface ProjectTask extends Task {
+  projectId: number;
+  priority: number;
+  tags: string[];
+}
+
+export type { Comment, Project, ProjectTask };
