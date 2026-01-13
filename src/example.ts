@@ -1,4 +1,7 @@
-import type { User, Task, Project, ProjectTask } from './types';
+import type { User, Task, Project, ProjectTask } from './types.js';
+import { UserRole, TaskStatus, TaskPriority } from './enums.js';
+
+
 
 // ==== СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ ===
 const user1: User = {
@@ -7,7 +10,8 @@ const user1: User = {
   email: "ivan@example.com",
   avatar: "https://example.com/avatar1.jpg",
   createdAt: new Date(),
-  updatedAt: new Date()
+  updatedAt: new Date(),
+  role: UserRole.Admin
 };
 
 // пользователь без аватара (необязательное поле)
@@ -16,7 +20,8 @@ const user2: User = {
   name: "Мария Сидорова",
   email: "maria@example.com",
   createdAt: new Date(),
-  updatedAt: new Date()
+  updatedAt: new Date(),
+  role: UserRole.Developer
 };
 
 // ====  СОЗДАНИЕ ПРОЕКТА ====
@@ -36,12 +41,13 @@ const task: ProjectTask = {
   title: "Настроить TypeScript",
   description: "Изучить и настроить TypeScript в проекте",
   userId: user1.id,
-  projectId: project.id,  
+  projectId: project.id,
   completed: false,
-  priority: 5,
+  priority: TaskPriority.Critical,
   tags: ["setup", "typescript"],
   createdAt: new Date(),
-  updatedAt: new Date()
+  updatedAt: new Date(),
+  status: TaskStatus.Todo
 }
 
 

@@ -1,1 +1,2 @@
-import './example';
+// import './example';
+import './enums.js';

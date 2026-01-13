@@ -1,3 +1,4 @@
+import type { TaskStatus, TaskPriority, UserRole } from './enums.js'
 //=== БАЗОВЫЕ ИНТЕРФЕЙСЫ ====
 /**
  * Базовый интерфейс для всех сущностей с ID
@@ -13,21 +14,26 @@ interface BaseEntity {
 /**
  * Интерфейс пользователя
  * Описывает структуру данных о пользователе системы
+ * Добавляем поле role с типом UserRole
  */
 interface User extends BaseEntity {
   name: string;
   email: string;
-  avatar?: string;
+  avatar?: string;  
+  role: UserRole;
 }
 /**
  * Интерфейс задачи
  * Описывает структуру задачи в системе
+ * Добавляем статус
  */
 interface Task extends BaseEntity {
   title: string;
   description: string;
   userId: number;
   completed: boolean;
+  status: TaskStatus;
+  priority: TaskPriority
 }
 
 //Экспортируем для использования других файлах
@@ -56,10 +62,11 @@ interface Project extends BaseEntity {
 
 /**
  * Расширенная задача с привязкой к проекту
+ * Меняем priority c number на TaskPriority
  */
 interface ProjectTask extends Task {
   projectId: number;
-  priority: number;
+  priority: TaskPriority;
   tags: string[];
 }
 
